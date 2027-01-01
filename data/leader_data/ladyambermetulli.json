@@ -1,0 +1,36 @@
+{
+  "id": 3,
+  "name": "Lady Amber Metulli",
+  "signet": [
+    {
+      "reward": [
+        {
+          "type": "resource",
+          "resource": "solari",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "check": [{ "type": "alliance", "amount": 1 }],
+      "reward": [
+        {
+          "type": "resource",
+          "resource": "spice",
+          "amount": 1
+        }
+      ]
+    }
+  ],
+  "passive": {
+    "name": "Desert Scouts",
+    "required": false,
+    "reward": [
+      {
+        "type": "recall",
+        "unit": "troop",
+        "amount": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,2406 @@
+[
+  {
+    "id": 1,
+    "name": "Reconnaissance",
+    "agent_icon": ["blue"],
+    "starting_deck": true,
+    "amount": 1,
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Convincing Argument",
+    "starting_deck": true,
+    "amount": 2,
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Dagger",
+    "starting_deck": true,
+    "amount": 2,
+    "agent_icon": ["green"],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Diplomacy",
+    "starting_deck": true,
+    "amount": 1,
+    "agent_icon": ["fremen", "spacing_guild", "bene_gesserit", "emperor"],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Dune, the Desert Planet",
+    "agent_icon": ["yellow"],
+    "starting_deck": true,
+    "amount": 2,
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Seek Allies",
+    "agent_icon": ["fremen", "spacing_guild", "bene_gesserit", "emperor"],
+    "starting_deck": true,
+    "amount": 1,
+    "agent_effects": [
+      {
+        "type": "trash",
+        "deck": "self"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "name": "Signet Ring",
+    "agent_icon": ["blue", "yellow", "green"],
+    "starting_deck": true,
+    "amount": 1,
+    "agent_effects": [
+      {
+        "type": "signet"
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Bene Gesserit Operative",
+    "agent_icon": "bene_gesserit",
+    "amount": 3,
+    "cost": 3,
+    "agent_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "spies_placed",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "persuasion",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Branching Paths",
+    "faction": "Bene Gesserit",
+    "agent_icon": ["bene_gesserit", "blue"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "cost",
+        "payment": {
+          "type": "trash_intrigue",
+          "amount": 1
+        },
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "intrigue",
+            "amount": 1
+          },
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "type": "persuasion",
+        "amount": 2
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Calculus of Power",
+    "faction": "Emperor",
+    "agent_icon": ["spy"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "cost",
+        "cost": {
+          "type": "trash",
+          "deck": ["hand", "played"],
+          "amount": 1
+        },
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "imperium",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "cards_in_play",
+            "faction": "emperor",
+            "amount": 1
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "sword",
+            "amount": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Captured Mentat",
+    "agent_icon": ["green", "yellow"],
+    "cost": 5,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "cost",
+        "payment": {
+          "type": "discard",
+          "deck": ["hand", "played"],
+          "amount": 1
+        },
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "intrigue",
+            "amount": 1
+          },
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "cost",
+        "cost": {
+          "type": "influence",
+          "target": "any",
+          "amount": 1
+        },
+        "reward": [
+          {
+            "type": "influence",
+            "target": "any",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Cargo Runner",
+    "faction": "Spacing Guild",
+    "agent_icon": ["green", "blue", "yellow"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "contracts_completed",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "contracts_completed",
+            "amount": 4
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Chani, Clever Tactician",
+    "faction": "Fremen",
+    "agent_icon": ["fremen", "blue", "yellow"],
+    "cost": 5,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "units_in_conflict",
+            "amount": 3
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "intrigue",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "action",
+        "cost": [
+          {
+            "type": "retreat",
+            "unit": "troop",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "sword",
+            "amount": 4
+          }
+        ]
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "faction_bond",
+            "faction": "Fremen"
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "persuasion",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Corrinth City",
+    "faction": "Emperor",
+    "agent_icon": ["emperor", "green"],
+    "cost": 6,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "cost": [
+          {
+            "type": "discard",
+            "deck": "hand",
+            "amount": 2
+          },
+          {
+            "type": "resource",
+            "resource": "solari",
+            "amount": 5
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "victory_point",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "id": "solari",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "solari",
+                "amount": 5
+              }
+            ]
+          },
+          {
+            "id": "council_seat",
+            "effects": [
+              {
+                "type": "council_seat"
+              }
+            ],
+            "cost": [
+              {
+                "type": "resource",
+                "resource": "solari",
+                "amount": 5
+              }
+            ],
+            "check": [
+              {
+                "type": "council_seat",
+                "value": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Covert Operation",
+    "agent_icon": ["spy"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "opponent_discard",
+        "target": "all",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Dangerous Rhetoric",
+    "agent_icon": ["green", "spy"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "trash",
+        "deck": "self"
+      },
+      {
+        "type": "influence",
+        "target": "any",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Delivery Agreement",
+    "faction": "Spacing Guild",
+    "agent_icon": ["blue"],
+    "cost": 5,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "cost": [
+          {
+            "type": "discard",
+            "deck": "hand",
+            "amount": 1
+          }
+        ],
+        "reward": [
+          {
+            "type": "accept",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "id": "persuasion",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "persuasion",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "id": "trash_for_spice",
+            "cost": [
+              {
+                "type": "trash",
+                "deck": "self"
+              }
+            ],
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "spice",
+                "amount": 1
+              }
+            ],
+            "check": [
+              {
+                "type": "contracts_completed",
+                "amount": 4
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Desert Power",
+    "faction": "Fremen",
+    "agent_icon": ["yellow"],
+    "cost": 6,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "sent_an_agent_on",
+            "target": ["maker"]
+          }
+        ],
+        "reward": []
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "id": "persuasion",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "persuasion",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "id": "sandworm",
+            "cost": [
+              {
+                "type": "resource",
+                "resource": "water",
+                "amount": 1
+              }
+            ],
+            "effects": [
+              {
+                "type": "play",
+                "unit": "sandworm",
+                "amount": 1
+              }
+            ],
+            "check": [
+              {
+                "type": "maker_hook"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Desert Survival",
+    "faction": "Fremen",
+    "agent_icon": ["yellow"],
+    "cost": 2,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "trash",
+        "deck": ["hand", "played"],
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Double Agent",
+    "faction": ["Emperor", "Spacing Guild"],
+    "agent_icon": ["green", "blue", "yellow"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1,
+        "allow_shared_post_if": {
+          "type": "current_location_spied_by_self"
+        }
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Ecological Testing Station",
+    "faction": "Fremen",
+    "agent_icon": ["fremen", "blue"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "cost": [
+          {
+            "type": "resource",
+            "resource": "water",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "fremen_bond"
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "water",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "Fedaykin Stilltent",
+    "faction": "Fremen",
+    "agent_icon": ["yellow"],
+    "cost": 2,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "sent_an_agent_on",
+            "target": ["maker"]
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "troop",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "water",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "Guild Envoy",
+    "faction": "Spacing Guild",
+    "agent_icon": ["emperor", "bene_gesserit", "spacing_guild", "fremen"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "discard",
+        "deck": "hand",
+        "amount": 1
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "discarded_faction_card",
+            "faction": "spacing_guild"
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "Guild Spy",
+    "faction": "Spacing Guild",
+    "agent_icon": ["spy"],
+    "cost": 3,
+    "quantity": 3,
+    "on_acquire_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1
+      }
+    ],
+    "agent_effects": [
+      {
+        "type": "discard",
+        "deck": "hand",
+        "amount": 1
+      },
+      {
+        "type": "draw",
+        "deck": "deck",
+        "amount": 1
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "discarded_faction_card",
+            "faction": "spacing_guild"
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "intrigue",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "acquired_card",
+            "card": "spice_must_flow",
+            "this_turn": true
+          }
+        ],
+        "reward": [
+          {
+            "type": "multiple",
+            "per": "spy",
+            "target": ["bene_gesserit", "spacing_guild", "emperor", "fremen"],
+            "reward": [
+              {
+                "type": "influence",
+                "target": "any",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Hidden Missive",
+    "faction": "Bene Gesserit",
+    "agent_icon": ["green"],
+    "cost": 2,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "influence",
+            "target": "bene_gesserit",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "troop",
+            "amount": 1
+          },
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Imperial Spymaster",
+    "faction": "Emperor",
+    "agent_icon": ["emperor", "spy"],
+    "cost": 2,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "recalled_spy",
+            "this_turn": true
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "intrigue",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "In High Places",
+    "faction": "Bene Gesserit",
+    "agent_icon": ["bene_gesserit", "emperor"],
+    "cost": 5,
+    "quantity": 2,
+    "on_acquire_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1
+      }
+    ],
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "faction_bond",
+            "faction": "bene_gesserit"
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "water",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "cost",
+        "payment": {
+          "type": "recall",
+          "unit": "spy",
+          "amount": 2
+        },
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "persuasion",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Interstellar Trade",
+    "faction": "Spacing Guild",
+    "agent_icon": ["green", "blue", "yellow"],
+    "cost": 7,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "target": "any",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "multiple",
+        "per": "contract",
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "persuasion",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "Junction Headquarters",
+    "faction": "Spacing Guild",
+    "agent_icon": ["green", "blue", "yellow"],
+    "cost": 6,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "alliance",
+            "faction": "spacing_guild"
+          }
+        ],
+        "cost": [
+          {
+            "type": "trash_intrigue",
+            "amount": 1
+          },
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "victory_point",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "water",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "troop",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "Leadership",
+    "faction": "Fremen",
+    "agent_icon": ["fremen", "yellow"],
+    "cost": 5,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "multiple",
+        "per": "sandworm",
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      },
+      {
+        "type": "multiple",
+        "per": "sword_card",
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "sword",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "Long Live the Fighters",
+    "faction": "Fremen",
+    "agent_icon": ["fremen", "blue"],
+    "cost": 7,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "cards_in_deck",
+            "amount": 3
+          }
+        ],
+        "reward": [
+          {
+            "type": "deck_manipulation",
+            "look": 3,
+            "draw": 1,
+            "discard": 1,
+            "trash": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Maker Keeper",
+    "faction": ["Bene Gesserit", "Fremen"],
+    "agent_icon": ["blue", "yellow"],
+    "cost": 2,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "influence",
+            "target": "bene_gesserit",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "water",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "influence",
+            "target": "fremen",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Maula Pistol",
+    "faction": "Fremen",
+    "agent_icon": ["blue", "yellow"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "draw",
+        "deck": "deck",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Northern Watermaster",
+    "faction": "Fremen",
+    "agent_icon": ["blue"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "resource",
+        "resource": "water",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "fremen_bond"
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Overthrow",
+    "faction": "Emperor",
+    "agent_icon": ["fremen", "bene_gesserit", "spacing_guild", "emperor"],
+    "cost": 8,
+    "quantity": 1,
+    "on_acquire_effects": [
+      {
+        "type": "draw",
+        "deck": "intrigue",
+        "amount": 1
+      }
+    ],
+    "agent_effects": [
+      {
+        "type": "influence",
+        "target": "agent",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 2
+      },
+      {
+        "type": "resource",
+        "resource": "troop",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Paracompass",
+    "agent_icon": ["blue"],
+    "cost": 4,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "resource",
+        "resource": "solari",
+        "amount": 2
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "council_seat",
+            "value": true
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "persuasion",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "council_seat",
+            "value": true
+          },
+          {
+            "type": "swordmaster",
+            "value": true
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "persuasion",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Price is No Object",
+    "faction": ["Emperor", "Bene Gesserit"],
+    "agent_icon": ["emperor", "bene_gesserit"],
+    "cost": 6,
+    "quantity": 2,
+    "on_acquire_effects": [
+      {
+        "type": "resource",
+        "resource": "solari",
+        "amount": 2
+      }
+    ],
+    "agent_effects": [
+      {
+        "type": "acquire_with_solari"
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "resource",
+        "resource": "solari",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Priority Contracts",
+    "faction": "Spacing Guild",
+    "agent_icon": ["green", "yellow"],
+    "cost": 6,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "accept",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "reward": [
+              {
+                "type": "resource",
+                "resource": "persuasion",
+                "amount": 2
+              }
+            ]
+          },
+          {
+            "check": [
+              {
+                "type": "contracts_completed",
+                "amount": 4
+              }
+            ],
+            "reward": [
+              {
+                "type": "trash",
+                "target": "self"
+              },
+              {
+                "type": "resource",
+                "resource": "victory_point",
+                "amount": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Public Spectacle",
+    "faction": "Emperor",
+    "agent_icon": ["spy"],
+    "cost": 4,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "recalled_spy",
+            "this_turn": true
+          }
+        ],
+        "reward": [
+          {
+            "type": "influence",
+            "target": "any",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Rebel Supplier",
+    "faction": "Fremen",
+    "agent_icon": ["blue"],
+    "cost": 3,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "recalled_spy",
+            "this_turn": true
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "troop",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "spice",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Reliable Informant",
+    "faction": "Spacing Guild",
+    "agent_icon": ["spacing_guild"],
+    "cost": 2,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1,
+        "target": ["emperor", "bene_gesserit", "spacing_guild"]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "solari",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "Sardaukar Coordination",
+    "faction": "Emperor",
+    "agent_icon": ["emperor", "green"],
+    "cost": 4,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "bypass_troops_deployment_rule",
+        "description": "You may deploy any troops you recruit this turn to the Conflict"
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "multiple",
+        "per": "emperor_card_revealed",
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "sword",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Sardaukar Soldier",
+    "faction": "Emperor",
+    "agent_icon": ["blue"],
+    "cost": 1,
+    "quantity": 3,
+    "on_trash_effects": [
+      {
+        "type": "draw",
+        "deck": "intrigue",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "Shishakli",
+    "faction": "Fremen",
+    "agent_icon": ["blue", "yellow"],
+    "cost": 4,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "exchange",
+        "cost": [
+          {
+            "type": "trash",
+            "deck": ["hand", "played"],
+            "amount": 1
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 2
+      }
+    ],
+    "fremen_bond_effects": [
+      {
+        "type": "influence",
+        "target": "fremen",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Smuggler's Harvester",
+    "faction": "Spacing Guild",
+    "agent_icon": ["yellow"],
+    "cost": 1,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "sent_an_agent_on",
+            "target": ["maker"]
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "Smuggler's Haven",
+    "faction": "Spacing Guild",
+    "agent_icon": ["spacing_guild", "yellow"],
+    "cost": 4,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "trade",
+        "cost": [
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 4
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "victory_point",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "solari",
+        "amount": 1
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "spying",
+            "board_space_type": "maker"
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Southern Elders",
+    "faction": ["Bene Gesserit", "Fremen"],
+    "agent_icon": ["bene_gesserit", "fremen"],
+    "cost": 4,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "faction_bond",
+            "faction": "bene_gesserit"
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "troop",
+            "amount": 2
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "water",
+        "amount": 1
+      }
+    ],
+    "fremen_bond_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Space-time Folding",
+    "faction": "Spacing Guild",
+    "agent_icon": ["spacing_guild"],
+    "cost": 1,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "exchange",
+        "cost": [
+          {
+            "type": "discard",
+            "deck": "hand",
+            "amount": 1
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 1
+          }
+        ]
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "discarded_faction_card",
+            "faction": "spacing_guild"
+          }
+        ],
+        "reward": [
+          {
+            "type": "draw",
+            "deck": "deck",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Spacing Guild's Favor",
+    "faction": "Spacing Guild",
+    "agent_icon": ["spacing_guild", "yellow"],
+    "cost": 5,
+    "quantity": 2,
+    "on_discard_effects": [
+      {
+        "type": "resource",
+        "resource": "spice",
+        "amount": 2
+      }
+    ],
+    "agent_effects": [
+      {
+        "type": "draw",
+        "deck": "hand",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "exchange",
+        "cost": [
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 3
+          }
+        ],
+        "reward": [
+          {
+            "type": "influence",
+            "target": "any",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Spy Network",
+    "faction": ["Emperor", "Spacing Guild"],
+    "cost": 2,
+    "quantity": 2,
+    "on_acquire_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "spies_on_board",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "recall",
+            "unit": "spy",
+            "amount": 1
+          },
+          {
+            "type": "draw",
+            "deck": "intrigue",
+            "amount": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "Steersman",
+    "faction": "Spacing Guild",
+    "agent_icon": ["spacing_guild", "green", "blue", "yellow"],
+    "cost": 8,
+    "quantity": 1,
+    "on_acquire_effects": [
+      {
+        "type": "influence",
+        "target": "spacing_guild",
+        "amount": 1
+      }
+    ],
+    "agent_effects": [
+      {
+        "type": "draw",
+        "deck": "deck",
+        "amount": 1
+      },
+      {
+        "type": "recall",
+        "unit": "agent",
+        "amount": 1
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "resource",
+        "resource": "spice",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "Stilgar, the Devoted",
+    "faction": "Fremen",
+    "agent_icon": ["fremen", "blue", "yellow"],
+    "cost": 6,
+    "quantity": 1,
+    "agent_effects": [
+      {
+        "type": "resource",
+        "resource": "troops",
+        "amount": 2
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "multiple",
+        "per": "fremen_card_revealed",
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "persuasion",
+            "amount": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 52,
+    "name": "Strike Fleet",
+    "agent_icon": ["spy"],
+    "cost": 5,
+    "quantity": 2,
+    "on_acquire_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1
+      }
+    ],
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "recalled_spy",
+            "this_turn": true
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "troops",
+            "amount": 3
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 3
+      }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "Subversive Advisor",
+    "agent_icon": ["reveal"],
+    "cost": 5,
+    "quantity": 2,
+    "on_acquire_effects": [
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1
+      }
+    ],
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "sent_an_agent_on",
+            "target": ["fremen", "bene_gesserit", "emperor", "spacing_guild"]
+          }
+        ],
+        "reward": [
+          {
+            "type": "influence",
+            "target": "agent",
+            "amount": 1
+          },
+          {
+            "type": "trash",
+            "target": "self"
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "solari",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 54,
+    "name": "Treacherous Maneuver",
+    "faction": "Emperor",
+    "agent_icon": ["emperor", "spacing_guild", "bene_gesserit", "fremen"],
+    "cost": 5,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "cost": [
+          {
+            "type": "trash",
+            "deck": "self"
+          },
+          {
+            "type": "trash",
+            "deck": "hand",
+            "amount": 1,
+            "faction": "Emperor"
+          }
+        ],
+        "reward": {
+          "type": "influence",
+          "target": "agent",
+          "amount": 1
+        },
+        "type": "action"
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "draw",
+        "deck": "intrigue",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 55,
+    "name": "Tread in Darkness",
+    "faction": "Bene Gesserit",
+    "agent_icon": ["green", "blue", "yellow"],
+    "cost": 4,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "faction_bond",
+            "faction": "bene_gesserit"
+          }
+        ],
+        "reward": [
+          {
+            "type": "trash",
+            "deck": ["hand", "played"]
+          },
+          {
+            "type": "draw",
+            "deck": "hand",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 56,
+    "name": "Truthtrance",
+    "faction": "Bene Gesserit",
+    "agent_icon": ["emperor", "spacing_guild", "bene_gesserit", "fremen"],
+    "cost": 4,
+    "quantity": 2,
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 57,
+    "name": "Undercover Asset",
+    "faction": ["Emperor", "Spacing Guild"],
+    "agent_icon": ["green", "blue", "yellow"],
+    "cost": 2,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "bypass_influence_requirment_rule"
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "choice",
+        "options": [
+          {
+            "reward": [
+              {
+                "type": "play",
+                "unit": "spy",
+                "amount": 1
+              }
+            ]
+          },
+          {
+            "reward": [
+              {
+                "type": "resource",
+                "resource": "sword",
+                "amount": 2
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "name": "Unswerving Loyalty",
+    "faction": "Fremen",
+    "cost": 1,
+    "quantity": 3,
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "troop",
+        "amount": 1
+      }
+    ],
+    "fremen_bond_effects": [
+      {
+        "type": "deploy_or_retreat_troop",
+        "amount": 1,
+        "description": "You may deploy or retreat one of your troops"
+      }
+    ]
+  },
+  {
+    "id": 59,
+    "name": "Weirding Woman",
+    "faction": "Bene Gesserit",
+    "agent_icon": ["blue", "yellow"],
+    "cost": 1,
+    "quantity": 3,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "faction_bond",
+            "faction": "bene_gesserit"
+          }
+        ],
+        "reward": [
+          {
+            "type": "return_to_hand",
+            "target": "self",
+            "description": "Return this card from play to your hand"
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "resource",
+        "resource": "sword",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "name": "Wheels Within Wheels",
+    "faction": ["Emperor", "Spacing Guild"],
+    "agent_icon": ["spy"],
+    "cost": 2,
+    "quantity": 2,
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "influence",
+            "target": "emperor",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "solari",
+            "amount": 2
+          }
+        ]
+      },
+      {
+        "type": "conditional",
+        "check": [
+          {
+            "type": "influence",
+            "target": "spacing_guild",
+            "amount": 2
+          }
+        ],
+        "reward": [
+          {
+            "type": "resource",
+            "resource": "spice",
+            "amount": 1
+          }
+        ]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 1
+      },
+      {
+        "type": "play",
+        "unit": "spy",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "name": "Prepare the Way",
+    "reserve": true,
+    "reserve_pile": "prepare_the_way",
+    "quantity": 10,
+    "cost": 2,
+    "factions": ["bene_gesserit"],
+    "agent_icons": ["blue", "green"],
+    "agent_effects": [
+      {
+        "type": "conditional",
+        "check": [
+          { "type": "influence", "target": "bene_gesserit", "amount": 2 }
+        ],
+        "reward": [{ "type": "draw", "deck": "deck", "amount": 1 }]
+      }
+    ],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "persuasion",
+        "amount": 2
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "name": "The Spice Must Flow",
+    "reserve": true,
+    "reserve_pile": "spice_must_flow",
+    "quantity": 8,
+    "cost": 9,
+    "agent_icons": [],
+    "agent_effects": [],
+    "reveal_effects": [
+      {
+        "type": "resource",
+        "resource": "spice",
+        "amount": 1
+      }
+    ],
+    "on_acquire_effects": [
+      {
+        "type": "resource",
+        "resource": "victory_point",
+        "amount": 1
+      }
+    ]
+  }
+]
